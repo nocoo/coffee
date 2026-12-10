@@ -17,5 +17,12 @@
     "erasableSyntaxOnly": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "tests", "vite.config.ts", "playwright.config.ts"]
+  "include": [
+    ".cloudflare/types/index.d.ts",
+    "src",
+    "tests",
+    "cloudflare.config.ts",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
 }

@@ -1,6 +1,6 @@
 node_modules/
 dist/
-.wrangler/
+.cloudflare/
 .work/
 playwright-report/
 test-results/
@@ -9,6 +9,7 @@ test-results/
 .dev.vars
 .dev.vars.*
 !.env.example
+!.dev.vars.example
 .DS_Store
 coverage/
 *.tsbuildinfo

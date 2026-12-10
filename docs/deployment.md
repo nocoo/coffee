@@ -6,7 +6,7 @@
 - Production: **https://coffee.hexly.ai**.
 - Cloudflare Worker name: `coffee`.
 - Account: `d51a8fde361e4be31db17d8c56737c1f` (an identifier, not a secret).
-- Compatibility date: `2026-09-11`; Wrangler v4 is pinned through `bun.lock`.
+- Compatibility date: `2026-09-11`; `cf@1.0.0` and `@cloudflare/vite-plugin@2.0.0` are pinned through `package.json` and `bun.lock`.
 - Git identity: `Zheng Li <lizheng@lizheng.me>`.
 
 Only this repository, Worker and hostname belong to this deployment. No unrelated
@@ -14,8 +14,10 @@ repository, DNS record, zone setting or Worker needs to change.
 
 ## Configuration
 
-[`wrangler.jsonc`](../wrangler.jsonc) uses the installed `wrangler/config-schema.json`.
-Its asset directory is `./dist` and `not_found_handling` is `single-page-application`.
+[`cloudflare.config.ts`](../cloudflare.config.ts) defines the Worker configuration using `cf/config`.
+`cf build` delegates to Vite with `@cloudflare/vite-plugin` and emits Build Output v1 to
+`.cloudflare/output/v1/workers/default/` (assets under `assets/`), with `notFoundHandling` set to
+`single-page-application`.
 There is no `main` entry because Workers Static Assets supports a purely static deployment.
 There is no empty handler, database, R2 bucket, secret, runtime API or custom binding.
 
@@ -23,21 +25,20 @@ The production build emits `/api/live` as JSON with `status: "ok"`,
 `component: "coffee"`, and the version from `package.json`. The asset's headers
 set its JSON content type and `Cache-Control: no-store`. This public endpoint
 checks the deployed static site and is monitored by `https://status.hexly.ai`.
-Use Wrangler or production to verify these headers; Vite preview does not apply
-Cloudflare's `_headers` rules.
+Use `cf dev` or production to verify these headers.
 
-The custom-domain route is:
+The custom domain is configured via `worker.domains`:
 
-```json
-{ "pattern": "coffee.hexly.ai", "custom_domain": true }
+```ts
+domains: ['coffee.hexly.ai'];
 ```
 
-Use the exact hostname, without scheme, wildcard or `/*`. `custom_domain: true` makes
+Use the exact hostname, without scheme, wildcard or `/*`. Custom domains make
 the Worker the origin, allowing Cloudflare to create the DNS binding and certificates.
 It is different from a zone route placed in front of an existing server. The account must
 already control an active `hexly.ai` zone. Do not replace another Worker's binding without
-checking ownership. `workers_dev` is enabled as a secondary diagnostic endpoint; preview
-URLs are disabled. Production branding/canonical URLs always use the custom domain.
+checking ownership. `workersDev` and `previewUrls` are both disabled (`false`).
+Production branding/canonical URLs always use the custom domain.
 
 ## Local checks
 
@@ -47,14 +48,14 @@ bun run lint
 bun run typecheck
 bun run test
 bun run build
-bunx wrangler deploy --dry-run
+bunx cf deploy --prebuilt --dry-run
 PLAYWRIGHT_BROWSERS_PATH=.work/browsers bunx playwright install chromium
 bun run test:e2e
 ```
 
 Run browser tests against a stable production build, not a dev server being changed by HMR.
 `bun run build` includes the reproducible resource budgets. `bun run validate` combines the
-first four verification scripts and build; `bun run deploy:check` is the Wrangler dry-run.
+first four verification scripts and build; `bun run deploy:check` is the `cf deploy --prebuilt --dry-run` check.
 The dry-run validates bundling/configuration but does not verify domain permissions or TLS.
 
 ## GitHub publication
@@ -73,7 +74,7 @@ GH_CONFIG_DIR=/Users/nocoo/.config/gh-personal gh repo create nocoo/coffee --pub
 
 For an existing repository, inspect its branch/history before connecting; never force-push
 over unrelated work. Use Conventional Commits and normal verification hooks. Commit files
-explicitly; `.work/`, credentials, `dist/`, dependency directories and browser artifacts are
+explicitly; `.work/`, `.cloudflare/`, credentials, `dist/`, dependency directories and browser artifacts are
 ignored.
 
 ```sh
@@ -92,24 +93,24 @@ GIT_SSH_COMMAND='ssh -i /Users/nocoo/.ssh/id-personal -o IdentitiesOnly=yes' git
 
 ## Cloudflare publication
 
-Wrangler uses the existing local OAuth session. `bunx wrangler login` is needed only if the
+`cf` uses the existing local OAuth session. `cf auth login` is needed only if the
 session is missing or expired. Do not print the OAuth file, copy tokens into the repository,
 or expose secret environment variables while troubleshooting.
 
 ```sh
-bunx wrangler whoami
-bunx wrangler deployments list --name coffee
+bunx cf auth whoami
+bunx cf workers deployments list --worker coffee
 bun run deploy
 ```
 
 `bun run deploy` rechecks lint, types, tests, build and dry-run before running the actual
-`wrangler deploy`. Browser tests are a separate release gate and should already be green.
+`cf deploy --prebuilt`. Browser tests are a separate release gate and should already be green.
 On a first-ever deployment the deployments-list command can return “Worker not found”.
 Record the actual version ID printed by deploy and inspect the resulting deployment:
 
 ```sh
-bunx wrangler deployments list --name coffee
-bunx wrangler versions list --name coffee
+bunx cf workers deployments list --worker coffee
+bunx cf workers versions list --worker coffee
 ```
 
 The GitHub Actions workflow performs verification only. It does not require production
@@ -155,11 +156,11 @@ server-side 404 handler or full-content prerendering in this release.
 ## Recovery and updates
 
 Keep the previous deployment/version ID when releasing. If a new version fails validation,
-inspect `bunx wrangler rollback --help`, select the known-good version from the deployment
-history and use Wrangler's supported rollback command. Do not delete the Worker or domain
+inspect `bunx cf workers deployments --help`, select the known-good version from the deployment
+history and deploy that version. Do not delete the Worker or domain
 to solve a bad asset release. Redeploy a corrected build once verified.
 
 Update source and `bun.lock` together. Preserve published content IDs or migrate journal
 schema before removing them. Rename immutable-cached font files when their contents change.
-For a domain move, update Wrangler, canonical/OpenGraph links, sitemap, manifest and docs
+For a domain move, update `cloudflare.config.ts`, canonical/OpenGraph links, sitemap, manifest and docs
 together; browser-local notes do not automatically transfer across origins.

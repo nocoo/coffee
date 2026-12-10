@@ -125,7 +125,7 @@ shelf-life claim. “Low acid” is not treated as acid-free or a health benefit
   [Static Assets](https://developers.cloudflare.com/workers/static-assets/),
   [SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) and
   [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
-  Configuration is also validated by the installed Wrangler v4 schema and a real deployment dry-run.
+  Configuration is also validated by `cf/config` types and a real `cf deploy --prebuilt --dry-run`.
 
 Original illustrations, logo, 3D geometry, social-card artwork and synthesized sound are made
 for this project. No SCA visual artwork, WCR definition text, third-party photos, downloaded

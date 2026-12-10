@@ -6,9 +6,10 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 ## Commands & Pitfalls
 
 - No `.env`, DB, or API keys needed; run `bun run validate` (lint, typecheck, test, build) before committing (no local Git hooks installed).
-- `bun run build` runs `tsc -b && vite build && node scripts/check-budgets.mjs` (enforces bundle budgets).
+- `bun run build` runs `tsc -b && cf build && node scripts/check-budgets.mjs` (emits Build Output v1 to `.cloudflare/output/v1/workers/default/` and enforces bundle budgets).
+- `bun run typecheck` runs `cf workers types && tsc -b` (generates `.cloudflare/types/index.d.ts`); `bun run dev` / `cf dev` starts local dev.
 - `bun run test:e2e` targets local preview (`127.0.0.1:4173`) unless `COFFEE_BASE_URL` is set; never point `COFFEE_BASE_URL` at prod.
-- `bun run deploy` runs `validate` + `deploy:check` (`wrangler deploy --dry-run`) + `wrangler deploy`; requires explicit authorization.
+- `bun run deploy` runs `validate` + `deploy:check` (`cf deploy --prebuilt --dry-run`) + `cf deploy --prebuilt` using `cloudflare.config.ts`; requires explicit authorization.
 
 ## Invariants
 
@@ -19,7 +20,7 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 - Ambient audio is synthesized in-browser and stays muted until explicitly enabled by the user.
 - MVVM: keep `src/lib` viewmodels/logic free of View/DOM imports and keep page routes thin.
 - `package.json` `"version"` is the version authority (rendered as `vX.Y.Z`).
-- Prod CD (`pipeline.yml` -> `deploy-worker.yml`) reuses `b1-dist` on `main` push and checks `coffee.hexly.ai/api/live` ([Deployment](docs/deployment.md)).
+- Prod CD (`pipeline.yml` -> `deploy-worker.yml`, `deploy-cli: cf`) reuses the `.cloudflare/output` B1 artifact (`cf-output-<sha>`) on `main` push and checks `coffee.hexly.ai/api/live` ([Deployment](docs/deployment.md)).
 
 ## Quality Exceptions
 

@@ -1,19 +1,19 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
-const files = await readdir('dist/assets');
+const assetsRoot = '.cloudflare/output/v1/workers/default/assets';
+const files = await readdir(`${assetsRoot}/assets`);
 const metrics = await Promise.all(
   files.map(async (name) => {
-    const body = await readFile(`dist/assets/${name}`);
+    const body = await readFile(`${assetsRoot}/assets/${name}`);
     return { name, bytes: body.byteLength, gzip: gzipSync(body).byteLength };
   }),
 );
 const sum = (filter) => metrics.filter(filter).reduce((total, file) => total + file.gzip, 0);
-const fontFiles = (await readdir('dist/fonts')).filter((name) => name.endsWith('.woff2'));
-const fontBytes = (await Promise.all(fontFiles.map((name) => stat(`dist/fonts/${name}`)))).reduce(
-  (total, file) => total + file.size,
-  0,
-);
+const fontFiles = (await readdir(`${assetsRoot}/fonts`)).filter((name) => name.endsWith('.woff2'));
+const fontBytes = (
+  await Promise.all(fontFiles.map((name) => stat(`${assetsRoot}/fonts/${name}`)))
+).reduce((total, file) => total + file.size, 0);
 const checks = [
   ['All JavaScript / gzip', sum((file) => file.name.endsWith('.js')), 460 * 1024],
   ['Lazy Three engine / gzip', sum((file) => file.name.startsWith('three-')), 250 * 1024],
