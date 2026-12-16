@@ -6,13 +6,7 @@ import { origins } from '../data/origins';
 import type { FamilyId, Localized } from '../data/types';
 
 export type SearchKind =
-  | 'flavor'
-  | 'origin'
-  | 'method'
-  | 'knowledge'
-  | 'variety'
-  | 'process'
-  | 'roast';
+  'flavor' | 'origin' | 'method' | 'knowledge' | 'variety' | 'process' | 'roast';
 export interface SearchEntry {
   id: string;
   kind: SearchKind;
