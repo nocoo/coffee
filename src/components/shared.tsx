@@ -1,5 +1,6 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef } from 'react';
+
 import { sources } from '../data/sources';
 import type { SourceId } from '../data/types';
 import { useCoffee } from '../lib/context';

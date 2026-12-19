@@ -1,10 +1,11 @@
 import { ArrowUpRight, Search } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
+
 import { processes } from '../data/agriculture';
 import { families } from '../data/flavors';
 import type { FamilyId } from '../data/types';
 import { useCoffee } from '../lib/context';
-import { type SearchFilters, type SearchKind, searchContent } from '../lib/search';
+import { searchContent, type SearchFilters, type SearchKind } from '../lib/search';
 import { AppLink, Modal } from './shared';
 
 export function SearchModal({ onClose }: { onClose: () => void }) {

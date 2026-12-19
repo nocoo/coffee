@@ -5,9 +5,9 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 
 ## Commands & Pitfalls
 
-- No `.env`, DB, or API keys needed; run `bun run validate` (lint, typecheck, test, build) before committing (no local Git hooks installed).
-- `bun run build` runs `tsc -b && cf build && node scripts/check-budgets.mjs` (emits Build Output v1 to `.cloudflare/output/v1/workers/default/` and enforces bundle budgets).
-- `bun run typecheck` runs `cf workers types && tsc -b` (generates `.cloudflare/types/index.d.ts`); `bun run dev` / `cf dev` starts local dev.
+- No `.env`, DB, or API keys needed; run `bun run validate` (format, lint, typecheck, test:coverage, build) before committing. Local Git hook `.githooks/pre-commit` enforces staged `bun fmt --check`, `bun lint --max-warnings=0`, snapshot `bun check` + `bun test`, and `gitleaks` (`git config core.hooksPath .githooks`).
+- `bun run build` runs `bun check --no-script && cf build && node scripts/check-budgets.mjs` (emits Build Output v1 to `.cloudflare/output/v1/workers/default/` and enforces bundle budgets).
+- `bun run typecheck` runs `cf workers types && bun check --no-script` (generates `.cloudflare/types/index.d.ts`); `bun run check` runs `bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script`; `bun run dev` / `cf dev` starts local dev.
 - `bun run test:e2e` targets local preview (`127.0.0.1:4173`) unless `COFFEE_BASE_URL` is set; never point `COFFEE_BASE_URL` at prod.
 - `bun run deploy` runs `validate` + `deploy:check` (`cf deploy --prebuilt --dry-run`) + `cf deploy --prebuilt` using `cloudflare.config.ts`; requires explicit authorization.
 
@@ -27,5 +27,6 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml)).
 
 - `L2 Runtime` & `L3 Integration`: `N/A` (static site and static `/api/live`, no app API); docs review is `manual`.
-- `L1 Unit`: 80% V8 floors on `src/lib/**/*.ts` and `src/data/**/*.ts` (excludes `src/data/types.ts`, `src/lib/sound.ts`, `.tsx` views).
-- Local Git hooks: `planned` (none installed; run `bun run validate` manually before commit).
+- `L1 Unit`: `bun test` with `base-ci` `lcov_gate.ts` enforcing aggregate 90% lines / 90% functions on `src/lib/**/*.ts` and `src/data/**/*.ts` (excludes `src/data/types.ts`, `src/lib/sound.ts`, `.tsx` views; Bun 1.5 LCOV omits `BRF/BRH` branch records).
+- `S2 Lint` gaps (vs Biome): `bun lint` lacks `css/*` rules (e.g. `noDescendingSpecificity`, `noDuplicateProperties`, `noImportantStyles`), `html/*` rules, `performance/noDelete`, and `security.noSecrets` (covered by `gitleaks` in `G1: Secrets` and `.githooks/pre-commit`).
+- Local Git hooks: `.githooks/pre-commit` (zero-dep; run `git config core.hooksPath .githooks` on fresh clones).

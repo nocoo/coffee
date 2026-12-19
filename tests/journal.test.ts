@@ -1,11 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'bun:test';
+
 import {
   createNote,
   deleteNote,
   downloadText,
   MAX_NOTES,
-  NOTES_KEY,
   noteMarkdown,
+  NOTES_KEY,
   readNotes,
   saveNote,
   validNote,

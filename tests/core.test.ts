@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { calculateRecipe, formatDuration, formatMass, recommend } from '../src/lib/core';
 import { searchContent, searchIndex } from '../src/lib/search';
 
@@ -71,7 +72,9 @@ describe('transparent recommendations', () => {
   it('ranks matching floral profiles ahead of heavy low-acidity profiles', () => {
     const results = recommend(preference);
     expect(results).toHaveLength(3);
-    expect(['ethiopia', 'panama']).toContain(results[0]?.origin.id);
+    const first = results[0];
+    if (!first) throw new Error('Expected a recommendation');
+    expect(['ethiopia', 'panama']).toContain(first.origin.id);
     for (const result of results) {
       expect(result.origin.processes).toContain('washed');
       expect(result.process.id).toBe('washed');

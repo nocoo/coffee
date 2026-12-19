@@ -14,9 +14,10 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
+
 import { SearchModal } from './components/SearchModal';
-import { SourcesModal } from './components/SourcesModal';
 import { AppLink, Logo } from './components/shared';
+import { SourcesModal } from './components/SourcesModal';
 import { useCoffee } from './lib/context';
 import Universe from './pages/Universe';
 import './styles.css';

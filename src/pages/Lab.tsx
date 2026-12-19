@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Check, Droplets, Scale, Thermometer, Timer } from 'lucide-react';
 import { useState } from 'react';
+
 import { AppLink, BrewGlyph, PageHeading, RangeField, SourceLinks } from '../components/shared';
 import { processes, roasts } from '../data/agriculture';
 import { families } from '../data/flavors';

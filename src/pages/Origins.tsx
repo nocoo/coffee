@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, MapPin, Mountain, Search } from 'lucide-react';
 import { useState } from 'react';
+
 import { AppLink, PageHeading, SourceLinks } from '../components/shared';
 import { processes, varieties } from '../data/agriculture';
 import { families, familyById, flavors } from '../data/flavors';

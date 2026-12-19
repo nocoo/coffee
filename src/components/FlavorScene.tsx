@@ -1,6 +1,7 @@
 import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+
 import { families, flavorGroups, flavors } from '../data/flavors';
 import type { FamilyId, Theme } from '../data/types';
 
@@ -260,15 +261,16 @@ function Wheel(props: SceneProps) {
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, props.zoom, invalidate]);
+  const { onReady, onLost } = props;
   useEffect(() => {
     const lost = (event: Event) => {
       event.preventDefault();
-      props.onLost?.();
+      onLost?.();
     };
     gl.domElement.addEventListener('webglcontextlost', lost);
-    props.onReady?.();
+    onReady?.();
     return () => gl.domElement.removeEventListener('webglcontextlost', lost);
-  }, [gl, props.onReady, props.onLost]);
+  }, [gl, onReady, onLost]);
   useFrame(({ clock }) => {
     if (root.current) {
       root.current.rotation.x = 0.27 + (animate ? Math.sin(clock.elapsedTime * 0.25) * 0.018 : 0);

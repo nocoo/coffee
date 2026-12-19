@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
+
 import { families, flavorGroups, flavors } from '../data/flavors';
 import type { FamilyId } from '../data/types';
 import { useCoffee, useMedia } from '../lib/context';

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { processes, roasts, varieties } from '../src/data/agriculture';
 import { families, flavorGroups, flavors } from '../src/data/flavors';
 import { knowledge, learningPaths, quiz } from '../src/data/knowledge';

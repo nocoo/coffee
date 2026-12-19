@@ -1,26 +1,26 @@
 @font-face {
-  font-family: "DM Sans";
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
 }
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: 'Instrument Serif';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
 }
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: 'Instrument Serif';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
 }
 :root {
-  font-family: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   color: #36352f;
   background: #f8f6f0;
   font-synthesis: none;
@@ -41,7 +41,7 @@
   --radius: 18px;
   color-scheme: light;
 }
-:root[data-theme="espresso"] {
+:root[data-theme='espresso'] {
   --bg: #252328;
   --surface: #302d33;
   --ink: #f2e9df;
@@ -55,7 +55,7 @@
   --shadow: 0 15px 50px #00000018;
   color-scheme: dark;
 }
-:root[data-theme="terroir"] {
+:root[data-theme='terroir'] {
   --bg: #edf0e5;
   --surface: #f7f8f0;
   --ink: #344239;
@@ -68,7 +68,7 @@
   --illustration: #bed0a8;
   color-scheme: light;
 }
-:root[data-contrast="true"] {
+:root[data-contrast='true'] {
   --muted: var(--ink);
   --line: var(--ink);
   --shadow: none;
@@ -183,7 +183,7 @@ textarea {
   min-height: 120px;
   line-height: 1.7;
 }
-input[type="range"] {
+input[type='range'] {
   min-height: 24px;
   padding: 0;
   border: 0;
@@ -192,14 +192,14 @@ input[type="range"] {
   cursor: pointer;
   background: transparent;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   accent-color: var(--ink);
   width: 17px;
   height: 17px;
   min-height: 17px;
   margin: 0;
 }
-input[type="search"]::-webkit-search-cancel-button {
+input[type='search']::-webkit-search-cancel-button {
   cursor: pointer;
 }
 ::selection {
@@ -279,7 +279,7 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--ink);
 }
 .main-nav a.active:after {
-  content: "";
+  content: '';
   height: 3px;
   width: 19px;
   background: var(--ink);
@@ -723,7 +723,7 @@ input[type="search"]::-webkit-search-cancel-button {
   touch-action: pan-y !important;
 }
 .wheel-canvas-wrap:before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: 0;
   inset: 29% 14% 7%;
@@ -2282,12 +2282,12 @@ input[type="search"]::-webkit-search-cancel-button {
     scroll-behavior: auto !important;
   }
 }
-:root[data-motion="reduce"] {
+:root[data-motion='reduce'] {
   scroll-behavior: auto;
 }
-:root[data-motion="reduce"] *,
-:root[data-motion="reduce"] *:before,
-:root[data-motion="reduce"] *:after {
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *:before,
+:root[data-motion='reduce'] *:after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
@@ -2318,13 +2318,13 @@ input[type="search"]::-webkit-search-cancel-button {
   --land-back: #c7d1b7;
   --land-front: #a4b398;
 }
-:root[data-theme="espresso"] {
+:root[data-theme='espresso'] {
   --map-land: #696960;
   --land-sun: #bb846d;
   --land-back: #6b7360;
   --land-front: #4c5646;
 }
-:root[data-theme="terroir"] {
+:root[data-theme='terroir'] {
   --map-land: #c0cfb2;
   --land-sun: #d5b887;
   --land-back: #b3c59f;
@@ -3609,7 +3609,7 @@ input[type="search"]::-webkit-search-cancel-button {
   min-width: 0;
   min-height: 45px;
 }
-.form-row input[type="date"] {
+.form-row input[type='date'] {
   font-size: 11px;
 }
 .note-flavors {
@@ -3745,7 +3745,7 @@ input[type="search"]::-webkit-search-cancel-button {
   overflow-wrap: anywhere;
 }
 .journal-paper:before {
-  content: "";
+  content: '';
   position: absolute;
   top: -12px;
   left: calc(50% - 42px);
@@ -4185,7 +4185,7 @@ input[type="search"]::-webkit-search-cancel-button {
   position: relative;
 }
 .tour-progress button:after {
-  content: "";
+  content: '';
   position: absolute;
   top: 7px;
   left: 2px;
@@ -5283,7 +5283,7 @@ input[type="search"]::-webkit-search-cancel-button {
     min-height: 44px;
     min-width: 0;
   }
-  .form-row input[type="date"] {
+  .form-row input[type='date'] {
     width: 100%;
   }
   .note-flavors {

@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+
 import { flavors } from '../data/flavors';
 import { knowledge } from '../data/knowledge';
 import type { Locale, Localized, Theme } from '../data/types';

@@ -9,6 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+
 import { AppLink, PageHeading, SourceLinks } from '../components/shared';
 import { processes, roasts, varieties } from '../data/agriculture';
 import { knowledge, learningPaths, quiz } from '../data/knowledge';
