@@ -16,7 +16,7 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 - All content ships in-repo; runtime never requires API keys, databases, SQLite, or `.env` files.
 - Tasting journal lives in browser `localStorage`; never silently overwrite damaged or incompatible user data.
 - Worker serves static Vite assets only (`coffee.hexly.ai`); never add D1, server runtimes, or remote `-test` Workers.
-- `/api/live` is a build-emitted static JSON health document, not an application API.
+- `/live.json` is the build-emitted static JSON health document per `system1-live` (`/api/live` retained during migration), not an application API.
 - Ambient audio is synthesized in-browser and stays muted until explicitly enabled by the user.
 - MVVM: keep `src/lib` viewmodels/logic free of View/DOM imports and keep page routes thin.
 - `package.json` `"version"` is the version authority (rendered as `vX.Y.Z`).

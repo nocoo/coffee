@@ -19,6 +19,14 @@ export default defineConfig({
             version: packageJson.version,
           }),
         });
+        this.emitFile({
+          type: 'asset',
+          fileName: 'live.json',
+          source: JSON.stringify({
+            status: 'ok',
+            version: packageJson.version,
+          }),
+        });
       },
     },
     cloudflare(),
