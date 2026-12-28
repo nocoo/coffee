@@ -12,15 +12,6 @@ export default defineConfig({
       generateBundle() {
         this.emitFile({
           type: 'asset',
-          fileName: 'api/live',
-          source: JSON.stringify({
-            status: 'ok',
-            component: 'coffee',
-            version: packageJson.version,
-          }),
-        });
-        this.emitFile({
-          type: 'asset',
           fileName: 'live.json',
           source: JSON.stringify({
             status: 'ok',

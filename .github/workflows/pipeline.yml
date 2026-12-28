@@ -42,9 +42,6 @@ jobs:
       timeout-minutes: 15
       verify-command: |
         EXPECTED=$(jq -r .version package.json)
-        HTTP=$(curl -fsS -o /tmp/api-live.json -w "%{http_code}" https://coffee.hexly.ai/api/live || echo "000")
-        ACTUAL=$(jq -r .version /tmp/api-live.json 2>/dev/null || echo "?")
-        test "$HTTP" = "200" && test "$ACTUAL" = "$EXPECTED"
         LIVE_HTTP=$(curl -sS -m 5 --max-redirs 0 -D /tmp/live.hdr -o /tmp/live.json -w "%{http_code}" https://coffee.hexly.ai/live.json || echo "000")
         test "$LIVE_HTTP" = "200"
         grep -Eiq '^content-type:[[:space:]]*application/json[[:space:]]*;[[:space:]]*charset=utf-8[[:space:]]*$' /tmp/live.hdr
@@ -52,6 +49,9 @@ jobs:
         grep -Eiq '^x-robots-tag:.*\bnoindex\b' /tmp/live.hdr
         test "$(wc -c < /tmp/live.json)" -le 4096
         jq -se --arg v "$EXPECTED" 'length == 1 and (.[0] | type == "object" and .status == "ok" and .version == $v)' /tmp/live.json >/dev/null
+        LEGACY_HTTP=$(curl -sS -m 5 --max-redirs 0 -D /tmp/api-live.hdr -o /dev/null -w "%{http_code}" https://coffee.hexly.ai/api/live || echo "000")
+        test "$LEGACY_HTTP" = "301"
+        grep -Eiq '^location:[[:space:]]*(https://coffee\.hexly\.ai)?/live\.json[[:space:]]*$' /tmp/api-live.hdr
       verify-retries: 6
       verify-retry-seconds: 5
     secrets:

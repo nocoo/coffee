@@ -16,17 +16,17 @@ Docs: [README](README.md) · [Architecture](docs/architecture.md) · [Content Mo
 - All content ships in-repo; runtime never requires API keys, databases, SQLite, or `.env` files.
 - Tasting journal lives in browser `localStorage`; never silently overwrite damaged or incompatible user data.
 - Worker serves static Vite assets only (`coffee.hexly.ai`); never add D1, server runtimes, or remote `-test` Workers.
-- `/live.json` is the build-emitted static JSON health document per `system1-live` (`/api/live` retained during migration), not an application API.
+- `/live.json` is the build-emitted static JSON health document per `system1-live` (`/api/live` redirects `301` to `/live.json`), not an application API.
 - Ambient audio is synthesized in-browser and stays muted until explicitly enabled by the user.
 - MVVM: keep `src/lib` viewmodels/logic free of View/DOM imports and keep page routes thin.
 - `package.json` `"version"` is the version authority (rendered as `vX.Y.Z`).
-- Prod CD (`pipeline.yml` -> `deploy-worker.yml`, `deploy-cli: cf`) reuses the `.cloudflare/output` B1 artifact (`cf-output-<sha>`) on `main` push and checks `coffee.hexly.ai/api/live` ([Deployment](docs/deployment.md)).
+- Prod CD (`pipeline.yml` -> `deploy-worker.yml`, `deploy-cli: cf`) reuses the `.cloudflare/output` B1 artifact (`cf-output-<sha>`) on `main` push and checks `coffee.hexly.ai/live.json` and `/api/live` 301 redirect ([Deployment](docs/deployment.md)).
 
 ## Quality Exceptions
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml)).
 
-- `L2 Runtime` & `L3 Integration`: `N/A` (static site and static `/api/live`, no app API); docs review is `manual`.
+- `L2 Runtime` & `L3 Integration`: `N/A` (static site and static `/live.json`, no app API); docs review is `manual`.
 - `L1 Unit`: `bun test` with `base-ci` `lcov_gate.ts` enforcing aggregate 90% lines / 90% functions on `src/lib/**/*.ts` and `src/data/**/*.ts` (excludes `src/data/types.ts`, `src/lib/sound.ts`, `.tsx` views; Bun 1.5 LCOV omits `BRF/BRH` branch records).
 - `S2 Lint` gaps (vs Biome): `bun lint` lacks `css/*` rules (e.g. `noDescendingSpecificity`, `noDuplicateProperties`, `noImportantStyles`), `html/*` rules, `performance/noDelete`, and `security.noSecrets` (covered by `gitleaks` in `G1: Secrets` and `.githooks/pre-commit`).
 - Local Git hooks: `.githooks/pre-commit` (zero-dep; run `git config core.hooksPath .githooks` on fresh clones).
