@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.8 (2026-12-28)
+
+- Add static `/live.json` health endpoint (`{"status":"ok","version":"1.0.8"}`) with `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-store`, and `X-Robots-Tag: noindex` headers in `public/_headers` per `system1-live`, while keeping legacy `/api/live` intact.
+- Add unit tests verifying `/live.json` build output, `_headers`, and Static Assets routing, and extend CD smoke verification to check `/live.json`.
+- Include recent dependency bumps (`three`, `@types/three`, `vite`, `@cloudflare/vite-plugin`, `@playwright/test`, `lucide-react`) and `nocoo/base-ci` `v2026.29`.
+
 ## v1.0.7 (2026-12-19)
 
 - Migrate project tooling to Bun `1.5.0`: replace Biome, Vitest, and TypeScript CLI with native `bun fmt`, `bun lint`, `bun check`, and `bun test` via `bunfig.toml`.
