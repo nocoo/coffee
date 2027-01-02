@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.10 (2027-01-02)
+
+- Standardize standalone PWA metadata per `system1-pwa`: add `viewport-fit=cover`, dual Basalt L0 `theme-color` (`#f2f2f2` / `#131313`), and iOS standalone web app meta tags (`Coffee`) in `index.html`.
+- Migrate browser favicons, 180×180 `apple-touch-icon` (replacing 192px `/icon-192.png`), and `manifest.webmanifest` `192x192` / `512x512` icons to stable `hexly.ai` proxy URLs, and align manifest display metadata.
+- Allow `https://hexly.ai` in `public/_headers` CSP `img-src`, lock `manifest-src 'self'`, and configure explicit `application/manifest+json; charset=utf-8` caching headers for `/manifest.webmanifest`.
+
 ## v1.0.9 (2026-12-28)
 
 - Retire legacy static `/api/live` artifact and redirect `/api/live` to `/live.json` with HTTP `301` via `public/_redirects`.
